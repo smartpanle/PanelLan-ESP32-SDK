@@ -32,7 +32,8 @@ extern "C" {
 #define HW_USE_LCD      0
 #endif
 
-#if CONFIG_PANELLAN_TOUCH_FT5X06 || CONFIG_PANELLAN_TOUCH_GT911 || CONFIG_PANELLAN_TOUCH_CST3240
+#if CONFIG_PANELLAN_TOUCH_FT5X06 || CONFIG_PANELLAN_TOUCH_GT911 || \
+    CONFIG_PANELLAN_TOUCH_GT1151 || CONFIG_PANELLAN_TOUCH_CST3240
 #define HW_USE_TOUCH    1
 #else
 #define HW_USE_TOUCH    0
@@ -61,6 +62,9 @@ extern const panellan_bsp_config_t *g_panellan_bsp_config;
 
 /** Optional one-shot HW prep (reset/detect); default weak no-op. */
 void panellan_bsp_prepare(void);
+
+esp_err_t panellan_bsp_prepare_touch(void);
+
 
 esp_err_t hw_lcd_init(esp_lcd_panel_handle_t *panel_handle,
                       esp_lcd_panel_io_handle_t *io_handle,

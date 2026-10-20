@@ -1,0 +1,10 @@
+# ESP32-S31 chip-level defaults (overridable by board defaults)
+
+# CPU frequency
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_320=y
+
+# Default PSRAM configuration
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_SPEED_200M=y
+CONFIG_SPIRAM_FETCH_INSTRUCTIONS=y
+CONFIG_SPIRAM_RODATA=y

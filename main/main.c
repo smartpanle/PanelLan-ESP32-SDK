@@ -27,8 +27,6 @@
 
 static const char *TAG = "main";
 
-#define FPS_MONITOR_TASK_STACK_SIZE 4096
-#define FPS_MONITOR_TASK_PRIORITY 3
 #define FPS_MONITOR_INTERVAL_MS 1000
 
 #if HW_USE_LCD
@@ -58,19 +56,6 @@ static esp_lv_adapter_rotation_t to_adapter_rotation(panellan_display_rotation_t
         return (esp_lv_adapter_rotation_t)270;
     default:
         return (esp_lv_adapter_rotation_t)0;
-    }
-}
-#endif
-
-#if HW_USE_LCD && CONFIG_ESP_LVGL_ADAPTER_ENABLE_FPS_STATS
-static void fps_monitor_task(void *arg) {
-    lv_display_t *disp = (lv_display_t *)arg;
-    uint32_t fps;
-    while (1) {
-        if (esp_lv_adapter_get_fps(disp, &fps) == ESP_OK) {
-            ESP_LOGI(TAG, "Current FPS: %lu", fps);
-        }
-        vTaskDelay(pdMS_TO_TICKS(FPS_MONITOR_INTERVAL_MS));
     }
 }
 #endif
@@ -208,11 +193,6 @@ static void app_init_display(void) {
 #endif
 
     ESP_ERROR_CHECK(esp_lv_adapter_start());
-
-#if CONFIG_ESP_LVGL_ADAPTER_ENABLE_FPS_STATS
-    ESP_ERROR_CHECK(esp_lv_adapter_fps_stats_enable(disp, true));
-    xTaskCreate(fps_monitor_task, "fps_monitor", FPS_MONITOR_TASK_STACK_SIZE, disp, FPS_MONITOR_TASK_PRIORITY, NULL);
-#endif
 
     /* Encoder demo UI (see lv_demo_encode.c) */
     if (esp_lv_adapter_lock(-1) == ESP_OK) {

@@ -5,7 +5,8 @@
  */
 
 #include "panellan_bsp.h"
-#if !CONFIG_ZX3D95CE01S_TR      && \
+#if !CONFIG_ZX3D95CE30S         && \
+    !CONFIG_ZX3D95CE01S_TR      && \
     !CONFIG_ZX3D50CE02S_USRC    && \
     !CONFIG_ZX4D30NE01S_UR      && \
     !CONFIG_ZX7D00CE01S         && \

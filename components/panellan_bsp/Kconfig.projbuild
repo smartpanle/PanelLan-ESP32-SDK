@@ -64,6 +64,11 @@ choice EXAMPLE_LCD_INTERFACE
             Default drivers: I80 + ST7796 + FT5x06.
             Only available on ESP32-S3.
 
+    config ZX3D95CE30S
+        bool "ZX3D95CE30S: RGB Interface (480x480, GT911)"
+        help
+            ZX3D95CE30S-4848：GC9503V RGB565 + SPI9 + GT911
+
     config ZX3D95CE01S_TR
         bool "ZX3D95CE01S_TR: RGB565 Interface (480x480, Touch)"
         depends on IDF_TARGET_ESP32S3

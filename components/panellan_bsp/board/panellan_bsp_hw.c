@@ -12,6 +12,11 @@
 void __attribute__((weak)) panellan_bsp_prepare(void) {
 }
 
+esp_err_t __attribute__((weak)) panellan_bsp_prepare_touch(void)
+{
+    return ESP_OK;
+}
+
 esp_err_t hw_lcd_init(esp_lcd_panel_handle_t *panel_handle,
                       esp_lcd_panel_io_handle_t *io_handle,
                       int tear_avoid_mode,
@@ -56,6 +61,10 @@ esp_err_t hw_touch_init(esp_lcd_touch_handle_t *touch_handle,
                         panellan_display_rotation_t rotation) {
     panellan_bsp_prepare();
     assert(g_panellan_bsp_config != NULL);
+    const esp_err_t prepare_ret = panellan_bsp_prepare_touch();
+    if (prepare_ret != ESP_OK) {
+        return prepare_ret;
+    }
     return panellan_touch_init(&g_panellan_bsp_config->touch, rotation, touch_handle);
 }
 #endif
