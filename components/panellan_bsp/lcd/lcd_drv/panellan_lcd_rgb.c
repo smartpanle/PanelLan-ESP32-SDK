@@ -66,19 +66,13 @@ esp_err_t panellan_lcd_init_rgb(const panellan_lcd_config_t *cfg,
 
     esp_lcd_rgb_panel_config_t panel_conf = {
         .clk_src = rgb->clk_src ? rgb->clk_src : LCD_CLK_SRC_PLL160M,
-        .dma_burst_size = 64,
-        .data_width = 16,
+        .dma_burst_size = rgb->dma_burst_size ? rgb->dma_burst_size : 64,
+        .data_width = rgb->data_width ? rgb->data_width : 16,
         .de_gpio_num = rgb->de,
         .pclk_gpio_num = rgb->pclk,
         .vsync_gpio_num = rgb->vsync,
         .hsync_gpio_num = rgb->hsync,
         .disp_gpio_num = rgb->disp,
-        .data_gpio_nums = {
-            rgb->data[0],  rgb->data[1],  rgb->data[2],  rgb->data[3],
-            rgb->data[4],  rgb->data[5],  rgb->data[6],  rgb->data[7],
-            rgb->data[8],  rgb->data[9],  rgb->data[10], rgb->data[11],
-            rgb->data[12], rgb->data[13], rgb->data[14], rgb->data[15],
-        },
         .timings = {
             .pclk_hz = rgb->pclk_hz,
             .h_res = cfg->panel.h_res,
@@ -96,6 +90,12 @@ esp_err_t panellan_lcd_init_rgb(const panellan_lcd_config_t *cfg,
         .bounce_buffer_size_px = panellan_lcd_calc_bounce(cfg),
     };
 
+    /* Configure only active data lines so unused trailing entries are not interpreted as GPIO0. */
+    const size_t max_data_width = sizeof(panel_conf.data_gpio_nums) / sizeof(panel_conf.data_gpio_nums[0]);
+    ESP_RETURN_ON_FALSE(panel_conf.data_width <= max_data_width, ESP_ERR_INVALID_ARG, TAG, "RGB bus too wide");
+    for (size_t i = 0; i < max_data_width; i++) {
+        panel_conf.data_gpio_nums[i] = i < panel_conf.data_width ? rgb->data[i] : GPIO_NUM_NC;
+    }
     ESP_RETURN_ON_ERROR(esp_lcd_new_rgb_panel(&panel_conf, &g_panellan_lcd_rt.panel), TAG, "rgb panel");
     ESP_RETURN_ON_ERROR(esp_lcd_panel_reset(g_panellan_lcd_rt.panel), TAG, "rgb reset");
     ESP_RETURN_ON_ERROR(esp_lcd_panel_init(g_panellan_lcd_rt.panel), TAG, "rgb init");

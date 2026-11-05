@@ -6,3 +6,4 @@ sdkconfig
 sdkconfig.old
 generated/
 docs/
+/components/panellan_debug/

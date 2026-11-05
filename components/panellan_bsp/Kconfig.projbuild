@@ -67,7 +67,7 @@ choice EXAMPLE_LCD_INTERFACE
     config ZX3D95CE30S
         bool "ZX3D95CE30S: RGB Interface (480x480, GT911)"
         help
-            ZX3D95CE30S-4848：GC9503V RGB565 + SPI9 + GT911
+            ZX3D95CE30S-4848: GC9503V RGB565 + SPI9 + GT911.
 
     config ZX3D95CE01S_TR
         bool "ZX3D95CE01S_TR: RGB565 Interface (480x480, Touch)"
@@ -107,7 +107,22 @@ choice EXAMPLE_LCD_INTERFACE
             Default drivers: RGB + RGB_ONLY + GT911.
             Only available on ESP32-S3.
 
+    config ZX7D00CE30S
+        bool "ZX7D00CE30S: RGB Interface (1024x600, GT911)"
+        depends on IDF_TARGET_ESP32S31
+        help
+            ESP32-S31 with a 1024x600 RGB display and GT911 touch controller.
+            RGB565 is the default; enable RGB888 using the option below.
+
 endchoice
+
+config PANELLAN_BOARD_LCD_RGB888
+    bool "ZX7D00CE30S: use 24-bit RGB888 bus"
+    depends on ZX7D00CE30S && PANELLAN_LCD_ENABLE_RGB
+    default n
+    help
+        Use all 24 RGB data lines on this board. Also set the LVGL color depth to 24 bits.
+        When disabled, use RGB565 and hold the unused lower color bits low.
 
 config PANELLAN_BOARD_USE_ENCODER
     bool "Board has rotary encoder"

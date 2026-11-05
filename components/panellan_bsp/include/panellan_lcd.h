@@ -125,7 +125,9 @@ typedef struct {
     gpio_num_t de;                      /*!< Data Enable */
     gpio_num_t pclk;                    /*!< Pixel clock */
     gpio_num_t disp;                    /*!< DISP enable; NC if unused */
-    gpio_num_t data[16];                /*!< Data lines; unused pins NC */
+    gpio_num_t data[24];                /*!< RGB data lines; use data_width entries and set unused pins to NC. */
+    uint8_t data_width;                 /*!< RGB bus width: 8/16/24; 0 preserves the 16-bit default. */
+    uint16_t dma_burst_size;            /*!< DMA burst size in bytes; 0 preserves the 64-byte default. */
     uint32_t pclk_hz;                   /*!< Pixel clock frequency (Hz) */
     uint16_t hsync_pulse_width;         /*!< HSYNC pulse width */
     uint16_t hsync_back_porch;          /*!< Horizontal back porch */

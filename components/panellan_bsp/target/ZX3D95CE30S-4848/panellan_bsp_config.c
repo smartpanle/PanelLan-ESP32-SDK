@@ -150,12 +150,12 @@ static const panellan_bsp_config_t s_board_config = {
                 LCD_D12_GPIO, LCD_D13_GPIO, LCD_D14_GPIO, LCD_D15_GPIO,
             },
             .pclk_hz = (480 + 8 + 30 + 30) * (480 + 8 + 20 + 20) * 60,
-            .hsync_pulse_width = 8,
-            .hsync_back_porch = 30,
-            .hsync_front_porch = 30,
-            .vsync_pulse_width = 8,
+            .hsync_pulse_width = 20,
+            .hsync_back_porch = 80,
+            .hsync_front_porch = 80,
+            .vsync_pulse_width = 3,
             .vsync_back_porch = 20,
-            .vsync_front_porch = 20,
+            .vsync_front_porch = 12,
             .pclk_active_neg = false,
             .clk_src = LCD_CLK_SRC,
             .bounce_mode = PANELLAN_LCD_BOUNCE_CUSTOM,
@@ -179,7 +179,7 @@ static const panellan_bsp_config_t s_board_config = {
         .rst = GPIO_NUM_NC,
         .intr = TP_I2C_INT_PIN,
         .i2c_addr = 0x14,
-        .polling_mode = true,
+        .polling_mode = false, /* Signal via INT and read coordinates in the LVGL input callback. */
         .i2c_port = I2C_NUM_0,
         .i2c_internal_pullup = true,
         .i2c_glitch_ignore_cnt = 7,
@@ -192,9 +192,14 @@ static const panellan_bsp_config_t s_board_config = {
 
 const panellan_bsp_config_t *g_panellan_bsp_config = &s_board_config;
 
+/**
+ * @brief Select the GT911 address and reset it; the touch driver and adapter configure runtime interrupts.
+ *
+ * @return ESP_OK on success, otherwise an error code from the GPIO operation.
+ */
 esp_err_t panellan_bsp_prepare_touch(void)
 {
-    static bool prepared = false;
+    static bool prepared = false; /* Remember completion to avoid repeating INT/RST operations. */
     if (prepared) {
         return ESP_OK;
     }
@@ -222,10 +227,12 @@ esp_err_t panellan_bsp_prepare_touch(void)
     ESP_RETURN_ON_ERROR(gpio_set_level(TP_I2C_INT_PIN, 0), "board_cfg", "touch INT sync");
     vTaskDelay(pdMS_TO_TICKS(50));
     ESP_RETURN_ON_ERROR(gpio_set_direction(TP_I2C_INT_PIN, GPIO_MODE_INPUT), "board_cfg", "touch INT input");
-    ESP_RETURN_ON_ERROR(gpio_set_intr_type(TP_I2C_INT_PIN, GPIO_INTR_DISABLE), "board_cfg", "touch polling");
+    /* Keep interrupts disabled during initialization; the GT911 driver sets the trigger and the adapter registers the callback. */
+    ESP_RETURN_ON_ERROR(gpio_set_intr_type(TP_I2C_INT_PIN, GPIO_INTR_DISABLE),
+                        "board_cfg", "touch INT disable before driver init");
     vTaskDelay(pdMS_TO_TICKS(200));
     prepared = true;
-    ESP_LOGI("board_cfg", "GT911 board reset ready: addr=0x14 RST=%d INT=%d polling=1",
+    ESP_LOGI("board_cfg", "GT911 board reset ready: addr=0x14 RST=%d INT=%d polling=0",
              TP_I2C_RST_PIN, TP_I2C_INT_PIN);
     return ESP_OK;
 }

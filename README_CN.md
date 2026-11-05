@@ -145,6 +145,7 @@ idf.py -p PORT flash monitor
 | `ZX4D30CE08S-4827`      | 480×272 | 触摸  | I80 + NV3041 |
 | `ZX4D30NE01S-UR-4827`   | 480×272 | 无   | RGB          |
 | `ZX7D00CE01S-8048`      | 800×480 | 触摸  | RGB + GT911  |
+| `ZX7D00CE30S-102460`    | 1024×600 | 触摸 | ESP32-S31，RGB565／RGB888 + GT911 |
 
 
 分区表：根目录 `partitions.csv`。屏 / 触摸 / 旋钮等依赖按 Kconfig 条件拉取。

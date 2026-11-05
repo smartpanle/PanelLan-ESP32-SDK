@@ -139,6 +139,7 @@ Board list: [§4](#4-supported-boards).
 | `ZX4D30CE08S-4827` | 480×272 | Touch | I80 + NV3041 |
 | `ZX4D30NE01S-UR-4827` | 480×272 | None | RGB |
 | `ZX7D00CE01S-8048` | 800×480 | Touch | RGB + GT911 |
+| `ZX7D00CE30S-102460` | 1024×600 | Touch | ESP32-S31, RGB565 / RGB888 + GT911 |
 
 Partition table: root `partitions.csv`. Panel / touch / encoder deps are pulled by Kconfig rules.
 
