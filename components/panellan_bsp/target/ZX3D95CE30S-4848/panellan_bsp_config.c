@@ -149,7 +149,7 @@ static const panellan_bsp_config_t s_board_config = {
                 LCD_D8_GPIO, LCD_D9_GPIO, LCD_D10_GPIO, LCD_D11_GPIO,
                 LCD_D12_GPIO, LCD_D13_GPIO, LCD_D14_GPIO, LCD_D15_GPIO,
             },
-            .pclk_hz = (480 + 8 + 30 + 30) * (480 + 8 + 20 + 20) * 60,
+            .pclk_hz = 20 * 1000 * 1000,
             .hsync_pulse_width = 20,
             .hsync_back_porch = 80,
             .hsync_front_porch = 80,
